@@ -76,5 +76,6 @@ lb.updated = new Date().toISOString();
 fs.writeFileSync('leaderboard.json', JSON.stringify(lb, null, 1));
 const jl = !J ? 'Open-ended answers and builds are not judged yet (the owner can add an OpenRouter key).'
   : !J.panel.length ? `No qualified judges available${J.stopped() ? ' (judging budget used up)' : ''}; open-ended answers wait for judging. ${J.log.join(' ')}`
-  : `Judges: ${J.panel.join(', ')}. ${judged} of ${res.rubric.length} open-ended answers judged. Judging spend so far $${J.spend.total.toFixed(2)} of $${J.budget.toFixed(2)}${J.stopped() ? ' — budget reached, judging paused' : ''}. ${J.log.join(' ')}`;
+  : `Judges: ${J.panel.join(', ')}. ${judged} of ${res.rubric.length} open-ended answers judged. Judging spend so far $${J.spend.total.toFixed(2)} of $${J.budget.toFixed(2)}${J.stopped() ? ' — budget reached, judging paused' : ''}.${J.errors() ? ` Refused judge requests this run (not billed): ${J.errors()}.` : ''} ${J.log.join(' ')}`;
+console.log(jl); // so the Actions log shows judge results and refused requests
 fs.writeFileSync('publish.md', [`Published to the leaderboard as **${run.name}**.`, jl, ...notes].join(' '));
