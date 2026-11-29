@@ -26,16 +26,27 @@ export async function makePanel({ key, base, runModel, lb, env }) {
   const left = () => budget - spend.total;
   let stop = false;
 
+  // Refused requests (HTTP errors) per status, and how many came in a row; 5 in a row stops judging for this run.
+  const errs = {}; let inRow = 0, halted = false;
   async function call(model, prompt, maxTokens = 500) {
     if (stop || left() < perCallMax) { stop = true; throw new Error('budget'); }
+    if (halted) throw new Error('halted');
     const r = await fetch(`${base}/chat/completions`, { method: 'POST', headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({ model, max_tokens: maxTokens, temperature: 0, usage: { include: true }, messages: [{ role: 'user', content: prompt }] }) });
-    const j = await r.json();
-    // Count the real cost; if the provider does not report it, assume the per-call maximum so the cap can only err on the safe side.
-    const c = j.usage && j.usage.cost != null ? +j.usage.cost : perCallMax;
+    let j = {}; try { j = await r.json(); } catch (e) { /* error pages are not always JSON */ }
+    // Count the real cost when the provider reports it. An answer without a reported cost is counted at the per-call
+    // maximum, so the cap can only err on the safe side. A refused request (HTTP error, no answer, no usage) is not
+    // billed by OpenRouter, so it is counted as an error, not as $0.05 (before 2026-11-29 it was, which inflated judgeSpend).
+    const reported = j.usage && j.usage.cost != null;
+    const c = reported ? +j.usage.cost : r.ok ? perCallMax : 0;
     spend.total = Math.round((spend.total + c) * 1e6) / 1e6; spend.calls++;
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    const t = j.choices[0].message.content || '';
+    if (!r.ok) {
+      spend.errors = (spend.errors || 0) + 1; errs[r.status] = (errs[r.status] || 0) + 1;
+      if (++inRow >= 5 && !halted) { halted = true; log.push(`Judging stopped for this run after 5 refused requests in a row (${Object.entries(errs).map(([k, v]) => `HTTP ${k} ×${v}`).join(', ')}).`); }
+      throw new Error(`HTTP ${r.status}`);
+    }
+    inRow = 0;
+    const t = j.choices?.[0]?.message?.content || '';
     return JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1));
   }
 
@@ -111,7 +122,8 @@ export async function makePanel({ key, base, runModel, lb, env }) {
     return { w: win, who: w.map(x => x[0]).join(', '), why: (w.find(x => x[1] === win) || w[0])[2].slice(0, 200) };
   }
 
-  return { panel, rubric, pro, pair, log, stopped: () => stop, spend, budget, left };
+  const errors = () => Object.entries(errs).map(([k, v]) => `HTTP ${k} ×${v}`).join(', ');
+  return { panel, rubric, pro, pair, log, stopped: () => stop, spend, budget, left, errors };
 }
 
 function rubricPrompt(q, a, crit) {
