@@ -1,0 +1,14 @@
+{
+ "about": "Paid models proposed for the first core-set batch (PAID_PLAN.md). Not run. 'hand' prices were read by hand on 2026-11-29 and are used only until catalog.json (weekly, from OpenRouter's API) lists the model. USD per 1M tokens.",
+ "checked": "2026-11-29",
+ "models": [
+  { "id": "openai/gpt-6.1-sol", "name": "OpenAI GPT-6.1 Sol", "why": "ChatGPT's current flagship family", "hand": { "in": 2, "out": 10, "src": "teamday.ai OpenRouter snapshot (31 Oct); not confirmed on openrouter.ai" } },
+  { "id": "openai/gpt-6-luna", "name": "OpenAI GPT-6 Luna", "why": "cheap OpenAI model, top 5 by OpenRouter usage", "hand": { "in": 0.1, "out": 0.5, "src": "teamday.ai OpenRouter snapshot (31 Oct)" } },
+  { "id": "anthropic/claude-opus-5.5", "name": "Claude Opus 5.5", "why": "Claude's flagship, top 10 by usage", "hand": { "in": 4, "out": 20, "src": "openrouter.ai model page" } },
+  { "id": "anthropic/claude-sonnet-5.5", "name": "Claude Sonnet 5.5", "why": "Claude's mid-price model", "hand": { "in": 2, "out": 10, "src": "openrouter.ai model page" } },
+  { "id": "google/gemini-4-argon", "name": "Gemini 4 Argon", "why": "Gemini's flagship", "hand": { "in": 2, "out": 10, "src": "teamday.ai OpenRouter snapshot (31 Oct); Google promo prices may differ" } },
+  { "id": "deepseek/deepseek-v4.1-flash-1017", "name": "DeepSeek V4.1 Flash", "why": "most-used model on OpenRouter", "hand": { "in": 0.3, "out": 1.2, "src": "teamday.ai OpenRouter snapshot (31 Oct); peak price, off-peak is half" } },
+  { "id": "z-ai/glm-5.3-flash", "name": "GLM 5.3 Flash", "why": "top 5 by OpenRouter usage, very cheap", "hand": { "in": 0.15, "out": 0.5, "src": "teamday.ai OpenRouter snapshot (31 Oct)" } },
+  { "id": "moonshotai/kimi-k3.1-pro", "name": "Kimi K3.1 Pro", "why": "Moonshot's flagship, top 10 by OpenRouter usage on 29 Nov", "hand": { "in": 2, "out": 10, "src": "teamday.ai OpenRouter snapshot (31 Oct)" } }
+ ]
+}
