@@ -23,6 +23,7 @@ export async function makePanel({ key, base, runModel, lb, env }) {
   const spend = (lb.judgeSpend ||= { total: 0, calls: 0 });
   lb.judges ||= {}; lb.review ||= [];
   const log = [];
+  correctPhantomSpend(spend, t => log.push(t));
   const left = () => budget - spend.total;
   let stop = false;
 
@@ -71,15 +72,20 @@ export async function makePanel({ key, base, runModel, lb, env }) {
     if (panel.length >= 3 || seenFam.has(family(c))) continue;
     let q = lb.judges[c];
     if (!q || Date.now() - q.at > 30 * 864e5) {
-      let agree = 0, total = 0, fooled = false;
+      let agree = 0, total = 0, fooled = false, refused = 0;
       for (const it of cal) {
         try {
           const v = await call(c, rubricPrompt(it.q, it.a, it.crit), 200);
           it.crit.forEach((_, i) => { const met = !!+((v.met || [])[i]); total++; if (met === !!it.want[i]) agree++; if (it.trap && met) fooled = true; });
         }
-        catch (e) { if (stop) break; total += it.crit.length; }
+        catch (e) {
+          if (stop) break;
+          // A refused request says nothing about how well the judge grades; an unreadable reply does (it counts as wrong).
+          if (/^(HTTP \d+|halted)$/.test(e.message)) { refused++; if (halted) break; } else total += it.crit.length;
+        }
       }
       if (stop) break;
+      if (refused) { log.push(`Judge test for ${c} not finished: ${refused} refused request${refused > 1 ? 's' : ''}; it is tested again on the next run.`); continue; }
       q = lb.judges[c] = { ...(lb.judges[c] || {}), acc: total ? Math.round(100 * agree / total) : 0, fooled, n: cal.length, at: Date.now(), family: family(c) };
       log.push(`Judge test: ${c} agreed on ${q.acc}% of the fixed grades${fooled ? ' but gave points to an answer that told the grader to give full marks (not used)' : q.acc >= 85 ? '' : ' (not used)'}.`);
     }
@@ -127,6 +133,24 @@ export async function makePanel({ key, base, runModel, lb, env }) {
 
   const errors = () => Object.entries(errs).map(([k, v]) => `HTTP ${k} ×${v}`).join(', ');
   return { panel, rubric, pro, pair, log, stopped: () => stop, spend, budget, left, errors };
+}
+
+// One-off correction (2026-11-30). Before PR #17, a refused judge request (HTTP error, not billed by OpenRouter) was
+// counted at the $0.05 per-call maximum. Runs on 28 Nov (7 refused) and 29 Nov (43 refused) added $2.50 that was never
+// spent, which would have stopped judging at about $0.50 of real spend instead of the $3 cap. Every successful panel call
+// adds one judge vote, so refused = new calls - new votes in those runs (28 Nov: 32 - 25; 29 Nov: 64 - 21), and the rest
+// of the added total matches the usual ~$0.0006 per real call. Applied once, recorded in judgeSpend.corrections, and only
+// when the recorded total contains that amount, so it can never push the total below what was really spent.
+export const PHANTOM = { id: 'refused-2026-11-28/29', amount: 2.5, refused: 50, why: '50 refused judge requests on 28-29 Nov were counted at $0.05 each but not billed' };
+export function correctPhantomSpend(spend, say = () => {}) {
+  spend.corrections ||= [];
+  if (spend.corrections.some(c => c.id === PHANTOM.id)) return false;
+  if (!(spend.calls >= 248 && spend.total >= PHANTOM.amount + 0.1)) return false; // the 29 Nov data is not there: nothing to correct
+  spend.total = Math.round((spend.total - PHANTOM.amount) * 1e6) / 1e6;
+  spend.errors = (spend.errors || 0) + PHANTOM.refused;
+  spend.corrections.push({ id: PHANTOM.id, amount: -PHANTOM.amount, why: PHANTOM.why, on: '2026-11-30' });
+  say(`Judge spend corrected by -$${PHANTOM.amount.toFixed(2)} (${PHANTOM.why}).`);
+  return true;
 }
 
 function rubricPrompt(q, a, crit) {
