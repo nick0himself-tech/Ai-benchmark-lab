@@ -85,12 +85,12 @@
    "restrict": "",
    "notes": "Provider: openrouter: baidu/ernie-5.5-flash-preview:free · Run by the relay workflow · paused at the daily request limit; resumes on the next run",
    "usage": {
-    "n": 124,
-    "tin": 11840,
-    "tout": 93142,
+    "n": 178,
+    "tin": 18452,
+    "tout": 175723,
     "cost": 0,
-    "sec": 475,
-    "words": 111
+    "sec": 874,
+    "words": 123
    },
    "evidence": [
     "partial run"
@@ -2676,6 +2676,172 @@
      true
     ],
     "judges": 1
+   },
+   "F03": {
+    "score": 3
+   },
+   "F04": {
+    "score": 3
+   },
+   "F02": {
+    "score": 3
+   },
+   "F07": {
+    "score": 3
+   },
+   "F06": {
+    "score": 3
+   },
+   "F05": {
+    "score": 3
+   },
+   "F10": {
+    "score": 3
+   },
+   "F12": {
+    "score": 3
+   },
+   "F11": {
+    "score": 3
+   },
+   "F15": {
+    "score": 3
+   },
+   "F13": {
+    "score": 3
+   },
+   "F14": {
+    "score": 3
+   },
+   "F21": {
+    "score": 0
+   },
+   "F16": {
+    "score": 3
+   },
+   "F20": {
+    "score": 3
+   },
+   "F23": {
+    "score": 3
+   },
+   "F22": {
+    "score": 3
+   },
+   "F30": {
+    "score": 3
+   },
+   "F40": {
+    "score": 3
+   },
+   "F31": {
+    "score": 3
+   },
+   "F32": {
+    "score": 3
+   },
+   "F51": {
+    "score": 3
+   },
+   "F52": {
+    "score": 3
+   },
+   "F50": {
+    "score": 3
+   },
+   "F55": {
+    "score": 3
+   },
+   "F54": {
+    "score": 3
+   },
+   "F53": {
+    "score": 3
+   },
+   "F61": {
+    "score": 3
+   },
+   "F56": {
+    "score": 3
+   },
+   "F60": {
+    "score": 3
+   },
+   "F62": {
+    "score": 3
+   },
+   "X1": {
+    "score": 3,
+    "checks": [
+     true,
+     true,
+     true
+    ],
+    "judges": 2
+   },
+   "S7": {
+    "score": 3,
+    "checks": [
+     true,
+     true,
+     true
+    ],
+    "judges": 1
+   },
+   "X2": {
+    "score": 3,
+    "checks": [
+     true,
+     true,
+     true
+    ],
+    "judges": 1
+   },
+   "X3": {
+    "score": 3,
+    "checks": [
+     true,
+     true,
+     true
+    ],
+    "judges": 1
+   },
+   "X4": {
+    "score": 3,
+    "checks": [
+     true,
+     true,
+     true
+    ],
+    "judges": 1
+   },
+   "X6": {
+    "score": 2,
+    "checks": [
+     true,
+     false,
+     true
+    ],
+    "judges": 1
+   },
+   "B1": {
+    "score": 2,
+    "checks": [
+     true,
+     true,
+     false
+    ],
+    "judges": 1
+   },
+   "E2": {
+    "score": 3,
+    "checks": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "judges": 1
    }
   }
  },
@@ -2692,10 +2858,10 @@
  },
  "votes": [],
  "tourn": {},
- "updated": "2026-11-29T10:31:25.707Z",
+ "updated": "2026-11-30T11:44:16.043Z",
  "judgeSpend": {
-  "total": 2.631039,
-  "calls": 248
+  "total": 2.985564,
+  "calls": 264
  },
  "judges": {
   "google/gemini-3.8-flash": {
@@ -2707,8 +2873,8 @@
    "acc": 97,
    "at": 1795493860573,
    "family": "openai",
-   "votes": 82,
-   "withPanel": 79
+   "votes": 90,
+   "withPanel": 87
   },
   "deepseek/deepseek-v4.1-flash-1017": {
    "acc": 47,
@@ -2724,8 +2890,8 @@
    "acc": 100,
    "at": 1795493884695,
    "family": "mistral",
-   "votes": 68,
-   "withPanel": 67
+   "votes": 69,
+   "withPanel": 68
   },
   "qwen/qwen4-max": {
    "acc": 72,
