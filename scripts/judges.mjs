@@ -141,16 +141,26 @@ export async function makePanel({ key, base, runModel, lb, env }) {
 // adds one judge vote, so refused = new calls - new votes in those runs (28 Nov: 32 - 25; 29 Nov: 64 - 21), and the rest
 // of the added total matches the usual ~$0.0006 per real call. Applied once, recorded in judgeSpend.corrections, and only
 // when the recorded total contains that amount, so it can never push the total below what was really spent.
-export const PHANTOM = { id: 'refused-2026-11-28/29', amount: 2.5, refused: 50, why: '50 refused judge requests on 28-29 Nov were counted at $0.05 each but not billed' };
+// Added 2026-12-01: the 30 Nov run (main still had the old code) added 16 calls but only 9 votes (159 - 150), so 7 were
+// refused: $0.35 of its $0.354525; the 9 real calls cost $0.004525. Each correction needs the calls it refers to.
+export const PHANTOMS = [
+  { id: 'refused-2026-11-28/29', amount: 2.5, refused: 50, minCalls: 248, on: '2026-11-30', why: '50 refused judge requests on 28-29 Nov were counted at $0.05 each but not billed' },
+  { id: 'refused-2026-11-30', amount: 0.35, refused: 7, minCalls: 264, on: '2026-12-01', why: '7 refused judge requests on 30 Nov were counted at $0.05 each but not billed' },
+];
+export const PHANTOM = PHANTOMS[0];
 export function correctPhantomSpend(spend, say = () => {}) {
   spend.corrections ||= [];
-  if (spend.corrections.some(c => c.id === PHANTOM.id)) return false;
-  if (!(spend.calls >= 248 && spend.total >= PHANTOM.amount + 0.1)) return false; // the 29 Nov data is not there: nothing to correct
-  spend.total = Math.round((spend.total - PHANTOM.amount) * 1e6) / 1e6;
-  spend.errors = (spend.errors || 0) + PHANTOM.refused;
-  spend.corrections.push({ id: PHANTOM.id, amount: -PHANTOM.amount, why: PHANTOM.why, on: '2026-11-30' });
-  say(`Judge spend corrected by -$${PHANTOM.amount.toFixed(2)} (${PHANTOM.why}).`);
-  return true;
+  let done = false;
+  for (const p of PHANTOMS) {
+    if (spend.corrections.some(c => c.id === p.id)) continue;
+    if (!(spend.calls >= p.minCalls && spend.total >= p.amount + 0.1)) continue; // that run's data is not there: nothing to correct
+    spend.total = Math.round((spend.total - p.amount) * 1e6) / 1e6;
+    spend.errors = (spend.errors || 0) + p.refused;
+    spend.corrections.push({ id: p.id, amount: -p.amount, why: p.why, on: p.on });
+    say(`Judge spend corrected by -$${p.amount.toFixed(2)} (${p.why}).`);
+    done = true;
+  }
+  return done;
 }
 
 function rubricPrompt(q, a, crit) {
