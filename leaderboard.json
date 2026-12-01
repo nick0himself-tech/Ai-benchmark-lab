@@ -85,12 +85,12 @@
    "restrict": "",
    "notes": "Provider: openrouter: baidu/ernie-5.5-flash-preview:free · Run by the relay workflow · paused at the daily request limit; resumes on the next run",
    "usage": {
-    "n": 178,
-    "tin": 18452,
-    "tout": 175723,
+    "n": 233,
+    "tin": 22275,
+    "tout": 265351,
     "cost": 0,
-    "sec": 874,
-    "words": 123
+    "sec": 1180,
+    "words": 120
    },
    "evidence": [
     "partial run"
@@ -2842,6 +2842,123 @@
      true
     ],
     "judges": 1
+   },
+   "G01": {
+    "score": 3
+   },
+   "G02": {
+    "score": 3
+   },
+   "G03": {
+    "score": 3
+   },
+   "G04": {
+    "score": 3
+   },
+   "G05": {
+    "score": 3
+   },
+   "G07": {
+    "score": 3
+   },
+   "G08": {
+    "score": 3
+   },
+   "G06": {
+    "score": 3
+   },
+   "G09": {
+    "score": 3
+   },
+   "G11": {
+    "score": 3
+   },
+   "G10": {
+    "score": 0
+   },
+   "G12": {
+    "score": 3
+   },
+   "G13": {
+    "score": 3
+   },
+   "G14": {
+    "score": 3
+   },
+   "G16": {
+    "score": 3
+   },
+   "G17": {
+    "score": 3
+   },
+   "G15": {
+    "score": 3
+   },
+   "G18": {
+    "score": 0
+   },
+   "G21": {
+    "score": 3
+   },
+   "G20": {
+    "score": 3
+   },
+   "G24": {
+    "score": 3
+   },
+   "G23": {
+    "score": 3
+   },
+   "G22": {
+    "score": 3
+   },
+   "G25": {
+    "score": 3
+   },
+   "G26": {
+    "score": 3
+   },
+   "G27": {
+    "score": 3
+   },
+   "G31": {
+    "score": 3
+   },
+   "G30": {
+    "score": 3
+   },
+   "G28": {
+    "score": 3
+   },
+   "G33": {
+    "score": 3
+   },
+   "G34": {
+    "score": 3
+   },
+   "G32": {
+    "score": 3
+   },
+   "G36": {
+    "score": 3
+   },
+   "G35": {
+    "score": 3
+   },
+   "G40": {
+    "score": 2
+   },
+   "G41": {
+    "score": 3
+   },
+   "G43": {
+    "score": 0
+   },
+   "G42": {
+    "score": 3
+   },
+   "G45": {
+    "score": 3
    }
   }
  },
@@ -2858,7 +2975,7 @@
  },
  "votes": [],
  "tourn": {},
- "updated": "2026-11-30T11:44:16.043Z",
+ "updated": "2026-12-01T23:37:36.605Z",
  "judgeSpend": {
   "total": 2.985564,
   "calls": 264
