@@ -1,6 +1,6 @@
 // Fetches OpenRouter's public model list (no key, no cost) and writes catalog.json with list prices,
 // context size, free/paid status and release date for the models this project actually uses:
-// IDs in models.json, OpenRouter IDs recorded in leaderboard.json runs, and any IDs in CATALOG_IDS (comma-separated).
+// IDs in models.json, core/paid-candidates.json, OpenRouter IDs recorded in leaderboard.json runs, and any IDs in CATALOG_IDS (comma-separated).
 // It does not republish OpenRouter's whole list; each entry is a fact with source and fetch date (see SOURCES.md).
 // The advisor reads catalog.json to show API list prices with their source and date.
 // Test offline: CATALOG_SRC=path/to/models.json node scripts/catalog.mjs
@@ -27,6 +27,7 @@ const day = s => (typeof s === 'number' && s > 0 ? new Date(s * 1000).toISOStrin
 const want = new Set((process.env.CATALOG_IDS || '').split(',').map(s => s.trim()).filter(Boolean));
 const readJson = f => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return null; } };
 for (const m of readJson('models.json')?.models || []) if (m?.id) want.add(m.id);
+for (const m of readJson('core/paid-candidates.json')?.models || []) if (m?.id) want.add(m.id); // priced in PAID_PLAN.md
 for (const r of readJson('leaderboard.json')?.models || []) {
   const id = r.orId || (/openrouter:\s*([a-z0-9._\/:-]+)/i.exec(`${r.provider || ''} ${r.notes || ''}`) || [])[1];
   if (id) want.add(id);
