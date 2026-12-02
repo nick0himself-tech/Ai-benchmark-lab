@@ -21,18 +21,28 @@ if (!model || !key) { console.error(`Missing model or API key (${keyEnv}).`); pr
 const extra = provider === 'openrouter' ? { usage: { include: true }, ...(reasoning ? { reasoning: { effort: reasoning } } : {}) } : (reasoning ? { reasoning_effort: reasoning } : {});
 const usage = { n: 0, tin: 0, tout: 0, cost: 0, sec: 0 };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+// A 4xx reply other than 408/409/425/429 will not change on retry (model withdrawn, bad request for this model, key refused).
+// Such a request fails at once, and after DEAD_AFTER of them in a row the model is given up for this run instead of
+// retrying every question for hours (on 1 Dec two withdrawn free models held the nightly run up for about 4 h each).
+const permanent = s => s >= 400 && s < 500 && ![408, 409, 425, 429].includes(s);
+const DEAD_AFTER = 6; let refusedRow = 0, dead = '';
 async function chat(messages) {
+  try { const c = await request(messages); refusedRow = 0; return c; }
+  catch (e) { if (e.permanent && ++refusedRow >= DEAD_AFTER && !dead) dead = e.message; throw e; }
+}
+async function request(messages) {
   for (let k = 0, d = 5000; ; k++, d = Math.min(d * 2, 120000)) {
     const t0 = Date.now();
     try {
       const r = await fetch(`${base}/chat/completions`, { method: 'POST', headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ model, messages, ...extra }) });
       if (r.status === 429) { const t = await r.text(); if (/per[- ]day|daily|requests-per-day|free-models-per-day/i.test(t)) { const e = new Error('Daily request limit reached'); e.daily = true; throw e; } if (k < 5) { await sleep(Math.max(d, 15000)); continue; } throw new Error('HTTP 429: ' + t.slice(0, 200)); }
       if ([500, 502, 503, 504, 529].includes(r.status) && k < 5) { await sleep(d); continue; }
-      const j = await r.json(); if (!r.ok) throw new Error(`HTTP ${r.status}: ${JSON.stringify(j).slice(0, 200)}`);
+      if (!r.ok) { const e = new Error(`HTTP ${r.status}: ${(await r.text()).slice(0, 200)}`); e.permanent = permanent(r.status); throw e; }
+      const j = await r.json();
       let c = j.choices[0].message.content; if (Array.isArray(c)) c = c.map(p => p.text || '').join('');
       const u = j.usage || {}; usage.tin += u.prompt_tokens || 0; usage.tout += u.completion_tokens || 0; usage.cost += u.cost || 0; usage.sec += (Date.now() - t0) / 1000;
       return c || '';
-    } catch (e) { if (e.daily) throw e; if (k < 5) { await sleep(d); continue; } throw e; }
+    } catch (e) { if (e.daily || e.permanent) throw e; if (k < 5) { await sleep(d); continue; } throw e; }
   }
 }
 const bank = JSON.parse(fs.readFileSync('tests.json', 'utf8')).tests;
@@ -72,7 +82,7 @@ for (let i = 0; i < qs.length && !stopped; i += 3) {
         const ans = t.turns.length === 1 ? log[0][1] : log.map(([u, a]) => `USER: ${u}\n\nASSISTANT: ${a}`).join('\n\n');
         if (!(t.id in answers)) answers[t.id] = ans; else (more[t.id] ||= []).push(ans);
         usage.n++; words += ans.split(/\s+/).filter(Boolean).length;
-      } catch (e) { if (e.daily) stopped = true; console.log(`  ${t.id} attempt ${k + 1} failed: ${e.message}`); break; }
+      } catch (e) { if (e.daily || dead) stopped = true; console.log(`  ${t.id} attempt ${k + 1} failed: ${e.message}`); break; }
     }
   }));
   console.log(`  answered ${Math.min(i + 3, qs.length)} / ${qs.length}`);
@@ -97,7 +107,7 @@ if (tiers.includes('A') && !stopped) {
     let best = null;
     const iterate = ['opt', 'golf', 'suite'].includes(ch.kind) ? rounds : 1;
     for (let k = 0; k < iterate; k++) {
-      let ans; try { ans = await chat(msgs); } catch (e) { if (e.daily) stopped = true; console.log(`  ${ch.id} failed: ${e.message}`); break; }
+      let ans; try { ans = await chat(msgs); } catch (e) { if (e.daily || dead) stopped = true; console.log(`  ${ch.id} failed: ${e.message}`); break; }
       const s = (await score({ [ch.id]: ans })).arena[ch.id];
       const better = s.ok && (!best || !best.ok || (s.metric != null && (best.metric == null || (ch.better === 'low' ? s.metric < best.metric : s.metric > best.metric))));
       if (!best || better) best = s;
@@ -117,9 +127,11 @@ if (tiers.includes('A') && !stopped) {
 await browser.close();
 usage.cost = Math.round(usage.cost * 1e6) / 1e6; usage.sec = Math.round(usage.sec); usage.words = usage.n ? Math.round(words / usage.n) : 0;
 const meta = { model: label, provider: `${provider}: ${model}`, access: E.RELAY_ACCESS || 'API (pay per use)', iface: 'API', think: reasoning ? (reasoning === 'high' ? 'On (high effort)' : 'On') : 'Off', tools: 'Off', restrict: '', notes: 'Run by the relay workflow', usage };
-if (!Object.keys(answers).length && !Object.keys(r.arena).length) { console.log(stopped ? 'Daily limit reached before any new answers; will resume next run.' : 'Nothing left to do for this model.'); fs.writeFileSync('result.json', JSON.stringify({ ok: false })); process.exit(0); }
+if (dead) console.log(`::warning::${label}: stopped after ${DEAD_AFTER} refused requests in a row (${dead.slice(0, 160)}). The model may be withdrawn or need special settings.`);
+if (!Object.keys(answers).length && !Object.keys(r.arena).length) { console.log(dead ? 'Every request was refused; nothing stored for this model.' : stopped ? 'Daily limit reached before any new answers; will resume next run.' : 'Nothing left to do for this model.'); fs.writeFileSync('result.json', JSON.stringify({ ok: false })); process.exit(0); }
 if (set === 'core') meta.notes += ` · core set (${coreIds.size} items)`;
 if (attempts > 1) meta.notes += ` · ${attempts} attempts per item`;
-if (stopped) meta.notes += ' · paused at the daily request limit; resumes on the next run';
+if (dead) meta.notes += ' · stopped after repeated refused requests';
+else if (stopped) meta.notes += ' · paused at the daily request limit; resumes on the next run';
 fs.writeFileSync('result.json', JSON.stringify({ ok: true, modelId: model, runId, issue: null, author: 'relay', isComment: false, meta, tourn, set, attempts, att, ...r }, null, 1));
 console.log(`Done. ${Object.keys(r.scores).length} auto-scored, ${r.rubric.length} open-ended, ${Object.keys(r.arena).length} Arena. Usage: ${JSON.stringify(usage)}`);
