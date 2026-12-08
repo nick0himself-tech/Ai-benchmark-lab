@@ -154,12 +154,12 @@
    "restrict": "",
    "notes": "Provider: openrouter: ~recursive/flint-latest:free · Run by the relay workflow · paused at the daily request limit; resumes on the next run",
    "usage": {
-    "n": 213,
-    "tin": 11835,
-    "tout": 400291,
+    "n": 264,
+    "tin": 13671,
+    "tout": 519210,
     "cost": 0,
-    "sec": 17973,
-    "words": 149
+    "sec": 23144,
+    "words": 160
    },
    "evidence": [
     "partial run"
@@ -3565,6 +3565,24 @@
    },
    "F06": {
     "score": 3
+   },
+   "F11": {
+    "score": 3
+   },
+   "F10": {
+    "score": 3
+   },
+   "F07": {
+    "score": 3
+   },
+   "F13": {
+    "score": 3
+   },
+   "F12": {
+    "score": 3
+   },
+   "F14": {
+    "score": 3
    }
   }
  },
@@ -3584,7 +3602,7 @@
  },
  "votes": [],
  "tourn": {},
- "updated": "2026-12-07T13:09:20.947Z",
+ "updated": "2026-12-08T14:07:34.203Z",
  "judgeSpend": {
   "total": 2.985564,
   "calls": 264
