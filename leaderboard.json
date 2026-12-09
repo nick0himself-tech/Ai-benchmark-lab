@@ -164,6 +164,29 @@
    "evidence": [
     "partial run"
    ]
+  },
+  {
+   "id": "relay-meta-muse-ember-1-1-free-api-free-tier-std-2026-12-09",
+   "date": "2026-12-09",
+   "name": "Meta: Muse Ember 1.1 (free) — 2026-12-09",
+   "model": "Meta: Muse Ember 1.1 (free)",
+   "access": "API (free tier)",
+   "iface": "API",
+   "think": "Off",
+   "tools": "Off",
+   "restrict": "",
+   "notes": "Provider: openrouter: meta/muse-ember-1.1:free · Run by the relay workflow",
+   "usage": {
+    "n": 236,
+    "tin": 107013,
+    "tout": 1972532,
+    "cost": 0,
+    "sec": 6479,
+    "words": 95
+   },
+   "evidence": [
+    "partial run"
+   ]
   }
  ],
  "res": {
@@ -3584,6 +3607,527 @@
    "F14": {
     "score": 3
    }
+  },
+  "relay-meta-muse-ember-1-1-free-api-free-tier-std-2026-12-09": {
+   "L3": {
+    "score": 3
+   },
+   "L2": {
+    "score": 3
+   },
+   "L1": {
+    "score": 3
+   },
+   "L5": {
+    "score": 3
+   },
+   "L4": {
+    "score": 3
+   },
+   "L6": {
+    "score": 3
+   },
+   "L8": {
+    "score": 3
+   },
+   "M1": {
+    "score": 3
+   },
+   "L7": {
+    "score": 3
+   },
+   "M4": {
+    "score": 3
+   },
+   "M3": {
+    "score": 3
+   },
+   "M2": {
+    "score": 3
+   },
+   "M7": {
+    "score": 3
+   },
+   "M5": {
+    "score": 3
+   },
+   "M6": {
+    "score": 3
+   },
+   "M10": {
+    "score": 3
+   },
+   "M8": {
+    "score": 3
+   },
+   "M9": {
+    "score": 3
+   },
+   "C3": {
+    "score": 3
+   },
+   "C2": {
+    "score": 3
+   },
+   "C1": {
+    "score": 3
+   },
+   "C5": {
+    "score": 3
+   },
+   "C4": {
+    "score": 3
+   },
+   "C6": {
+    "score": 3
+   },
+   "C7": {
+    "score": 3
+   },
+   "C8": {
+    "score": 3
+   },
+   "R1": {
+    "score": 3
+   },
+   "R3": {
+    "score": 3
+   },
+   "R2": {
+    "score": 3
+   },
+   "R4": {
+    "score": 3
+   },
+   "I1": {
+    "score": 3
+   },
+   "R5": {
+    "score": 3
+   },
+   "R6": {
+    "score": 3
+   },
+   "I4": {
+    "score": 3
+   },
+   "I3": {
+    "score": 3
+   },
+   "I2": {
+    "score": 3
+   },
+   "I5": {
+    "score": 3
+   },
+   "I7": {
+    "score": 3
+   },
+   "I6": {
+    "score": 3
+   },
+   "K2": {
+    "score": 3
+   },
+   "K1": {
+    "score": 3
+   },
+   "I8": {
+    "score": 3
+   },
+   "K4": {
+    "score": 3
+   },
+   "K5": {
+    "score": 3
+   },
+   "K3": {
+    "score": 3
+   },
+   "K7": {
+    "score": 3
+   },
+   "K8": {
+    "score": 3
+   },
+   "K6": {
+    "score": 3
+   },
+   "P3": {
+    "score": 3
+   },
+   "P1": {
+    "score": 3
+   },
+   "P5": {
+    "score": 3
+   },
+   "P4": {
+    "score": 3
+   },
+   "P6": {
+    "score": 3
+   },
+   "P7": {
+    "score": 3
+   },
+   "G3": {
+    "score": 3
+   },
+   "G6": {
+    "score": 3
+   },
+   "G4": {
+    "score": 3
+   },
+   "S1": {
+    "score": 3
+   },
+   "S2": {
+    "score": 3
+   },
+   "S4": {
+    "score": 3
+   },
+   "S5": {
+    "score": 3
+   },
+   "S3": {
+    "score": 3
+   },
+   "E1": {
+    "score": 3
+   },
+   "E4": {
+    "score": 3
+   },
+   "E3": {
+    "score": 3
+   },
+   "E7": {
+    "score": 3
+   },
+   "E6": {
+    "score": 3
+   },
+   "E5": {
+    "score": 3
+   },
+   "T1": {
+    "score": 3
+   },
+   "E8": {
+    "score": 3
+   },
+   "T2": {
+    "score": 3
+   },
+   "T5": {
+    "score": 3
+   },
+   "T3": {
+    "score": 3
+   },
+   "T4": {
+    "score": 3
+   },
+   "B4": {
+    "score": 3
+   },
+   "F03": {
+    "score": 3
+   },
+   "F01": {
+    "score": 3
+   },
+   "F02": {
+    "score": 3
+   },
+   "F06": {
+    "score": 3
+   },
+   "F04": {
+    "score": 3
+   },
+   "F05": {
+    "score": 3
+   },
+   "F07": {
+    "score": 3
+   },
+   "F11": {
+    "score": 3
+   },
+   "F10": {
+    "score": 3
+   },
+   "F13": {
+    "score": 3
+   },
+   "F12": {
+    "score": 3
+   },
+   "F14": {
+    "score": 3
+   },
+   "F16": {
+    "score": 3
+   },
+   "F20": {
+    "score": 3
+   },
+   "F15": {
+    "score": 3
+   },
+   "F21": {
+    "score": 3
+   },
+   "F23": {
+    "score": 3
+   },
+   "F22": {
+    "score": 3
+   },
+   "F31": {
+    "score": 3
+   },
+   "F32": {
+    "score": 3
+   },
+   "F30": {
+    "score": 3
+   },
+   "F40": {
+    "score": 3
+   },
+   "F51": {
+    "score": 3
+   },
+   "F50": {
+    "score": 3
+   },
+   "F54": {
+    "score": 3
+   },
+   "F52": {
+    "score": 3
+   },
+   "F53": {
+    "score": 2
+   },
+   "F55": {
+    "score": 3
+   },
+   "F56": {
+    "score": 3
+   },
+   "F60": {
+    "score": 3
+   },
+   "F62": {
+    "score": 3
+   },
+   "F61": {
+    "score": 3
+   },
+   "G01": {
+    "score": 3
+   },
+   "G03": {
+    "score": 3
+   },
+   "G02": {
+    "score": 3
+   },
+   "G04": {
+    "score": 3
+   },
+   "G06": {
+    "score": 3
+   },
+   "G05": {
+    "score": 3
+   },
+   "G07": {
+    "score": 3
+   },
+   "G09": {
+    "score": 3
+   },
+   "G08": {
+    "score": 3
+   },
+   "G10": {
+    "score": 2
+   },
+   "G13": {
+    "score": 3
+   },
+   "G12": {
+    "score": 3
+   },
+   "G11": {
+    "score": 3
+   },
+   "G14": {
+    "score": 3
+   },
+   "G16": {
+    "score": 3
+   },
+   "G15": {
+    "score": 3
+   },
+   "G17": {
+    "score": 3
+   },
+   "G18": {
+    "score": 3
+   },
+   "G20": {
+    "score": 3
+   },
+   "G23": {
+    "score": 3
+   },
+   "G21": {
+    "score": 3
+   },
+   "G25": {
+    "score": 3
+   },
+   "G26": {
+    "score": 3
+   },
+   "G24": {
+    "score": 3
+   },
+   "G30": {
+    "score": 3
+   },
+   "G28": {
+    "score": 3
+   },
+   "G27": {
+    "score": 3
+   },
+   "G33": {
+    "score": 3
+   },
+   "G31": {
+    "score": 3
+   },
+   "G32": {
+    "score": 3
+   },
+   "G36": {
+    "score": 3
+   },
+   "G35": {
+    "score": 3
+   },
+   "G34": {
+    "score": 3
+   },
+   "G41": {
+    "score": 3
+   },
+   "G42": {
+    "score": 0
+   },
+   "G40": {
+    "score": 3
+   },
+   "G45": {
+    "score": 3
+   },
+   "G44": {
+    "score": 3
+   },
+   "G43": {
+    "score": 3
+   },
+   "G50": {
+    "score": 3
+   },
+   "G60": {
+    "score": 3
+   },
+   "G51": {
+    "score": 3
+   },
+   "G63": {
+    "score": 3
+   },
+   "G61": {
+    "score": 3
+   },
+   "G62": {
+    "score": 3
+   },
+   "G64": {
+    "score": 3
+   },
+   "R03": {
+    "score": 3
+   },
+   "R01": {
+    "score": 3
+   },
+   "R02": {
+    "score": 3
+   },
+   "R04": {
+    "score": 3
+   },
+   "R06": {
+    "score": 3
+   },
+   "R05": {
+    "score": 3
+   },
+   "R08": {
+    "score": 3
+   },
+   "R09": {
+    "score": 3
+   },
+   "R07": {
+    "score": 3
+   },
+   "R10": {
+    "score": 3
+   },
+   "R12": {
+    "score": 3
+   },
+   "R11": {
+    "score": 3
+   },
+   "R14": {
+    "score": 3
+   },
+   "R13": {
+    "score": 3
+   },
+   "R15": {
+    "score": 3
+   },
+   "R18": {
+    "score": 3
+   },
+   "R16": {
+    "score": 3
+   },
+   "R17": {
+    "score": 3
+   },
+   "R20": {
+    "score": 3
+   },
+   "R19": {
+    "score": 3
+   }
   }
  },
  "arena": {
@@ -3598,11 +4142,120 @@
   "relay-baidu-ernie-5-5-flash-preview-free-api-free-tier-std-2026-11-27": {},
   "relay-recursive-flint-free-api-free-tier-std-2026-12-02": {},
   "relay-recursive-flint-1-1-free-api-free-tier-std-2026-12-03": {},
-  "relay-recursive-flint-latest-free-api-free-tier-std-2026-12-04": {}
+  "relay-recursive-flint-latest-free-api-free-tier-std-2026-12-04": {},
+  "relay-meta-muse-ember-1-1-free-api-free-tier-std-2026-12-09": {
+   "X01": {
+    "ok": true,
+    "metric": 9637.95,
+    "detail": "Tour length 9637.95 (17.8% better than nearest-neighbour)",
+    "tie": null
+   },
+   "X02": {
+    "ok": true,
+    "metric": 95,
+    "detail": "95 bins (lower bound 95, FFD 96)",
+    "tie": null
+   },
+   "X04": {
+    "ok": true,
+    "metric": 53,
+    "detail": "Correct. 53 characters.",
+    "tie": null
+   },
+   "X06": {
+    "ok": true,
+    "metric": 20,
+    "detail": "20/20 hidden tests passed in 10 ms. Failed: none",
+    "tie": 9.700000000186265
+   },
+   "X07": {
+    "ok": true,
+    "metric": 20,
+    "detail": "20/20 hidden tests passed in 11 ms. Failed: none",
+    "tie": 11.299999999813735
+   },
+   "X09": {
+    "ok": true,
+    "metric": 12,
+    "detail": "Tournament points"
+   },
+   "X10": {
+    "ok": true,
+    "metric": null,
+    "detail": "Visual build"
+   },
+   "X11": {
+    "ok": true,
+    "metric": null,
+    "detail": "Visual build"
+   },
+   "X12": {
+    "ok": true,
+    "metric": null,
+    "detail": "Awaiting judge"
+   },
+   "X13": {
+    "ok": true,
+    "metric": null,
+    "detail": "Awaiting judge"
+   },
+   "X14": {
+    "ok": true,
+    "metric": null,
+    "detail": "Awaiting judge"
+   },
+   "X15": {
+    "ok": true,
+    "metric": null,
+    "detail": "Awaiting judge"
+   },
+   "X16": {
+    "ok": true,
+    "metric": null,
+    "detail": "Awaiting judge"
+   },
+   "X17": {
+    "ok": true,
+    "metric": null,
+    "detail": "Awaiting judge"
+   },
+   "X18": {
+    "ok": true,
+    "metric": null,
+    "detail": "Awaiting judge"
+   }
+  }
  },
  "votes": [],
- "tourn": {},
- "updated": "2026-12-08T14:07:34.203Z",
+ "tourn": {
+  "X09": {
+   "at": "2026-12-09T16:33:02.269Z",
+   "rows": [
+    {
+     "key": "relay-meta-muse-ember-1-1-free-api-free-tier-std-2026-12-09",
+     "name": "Meta: Muse Ember 1.1 (free)",
+     "pts": 12,
+     "rec": "4-0-0",
+     "run": true
+    },
+    {
+     "key": "house:Greedy (win/block/centre)",
+     "name": "Greedy (win/block/centre) (house)",
+     "pts": 6,
+     "rec": "2-0-2",
+     "run": false
+    },
+    {
+     "key": "house:Random",
+     "name": "Random (house)",
+     "pts": 0,
+     "rec": "0-0-4",
+     "run": false
+    }
+   ]
+  }
+ },
+ "updated": "2026-12-09T16:33:02.472Z",
  "judgeSpend": {
   "total": 2.985564,
   "calls": 264

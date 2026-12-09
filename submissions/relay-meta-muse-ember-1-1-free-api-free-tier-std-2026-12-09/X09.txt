@@ -1,0 +1,423 @@
+function move(board, me) {
+  const WIN = 1000000;
+  const INF = 2000000;
+  const TIME_BUDGET = 170;
+  const getNow = (typeof performance !== "undefined" && performance && typeof performance.now === "function")
+    ? function () { return performance.now(); }
+    : function () { return Date.now(); };
+  const start = getNow();
+  const deadline = start + TIME_BUDGET;
+  const opponent = 3 - me;
+  const TIMEOUT = {};
+
+  let C = null;
+  try { C = move._c4cache; } catch (e) { C = null; }
+  if (!C) {
+    const windows = [];
+    for (let r = 0; r < 6; r++) {
+      for (let c = 0; c < 4; c++) windows.push([r * 7 + c, r * 7 + c + 1, r * 7 + c + 2, r * 7 + c + 3]);
+    }
+    for (let r = 0; r < 3; r++) {
+      for (let c = 0; c < 7; c++) windows.push([r * 7 + c, (r + 1) * 7 + c, (r + 2) * 7 + c, (r + 3) * 7 + c]);
+    }
+    for (let r = 0; r < 3; r++) {
+      for (let c = 0; c < 4; c++) windows.push([r * 7 + c, (r + 1) * 7 + c + 1, (r + 2) * 7 + c + 2, (r + 3) * 7 + c + 3]);
+    }
+    for (let r = 0; r < 3; r++) {
+      for (let c = 3; c < 7; c++) windows.push([r * 7 + c, (r + 1) * 7 + c - 1, (r + 2) * 7 + c - 2, (r + 3) * 7 + c - 3]);
+    }
+    const windowsPerCell = [];
+    for (let i = 0; i < 42; i++) windowsPerCell.push([]);
+    for (let w = 0; w < windows.length; w++) {
+      const win = windows[w];
+      for (let i = 0; i < 4; i++) windowsPerCell[win[i]].push(w);
+    }
+    const posW = new Int16Array([
+      3, 4, 5, 7, 5, 4, 3,
+      4, 6, 8, 11, 8, 6, 4,
+      5, 7, 10, 13, 10, 7, 5,
+      5, 7, 10, 13, 10, 7, 5,
+      4, 6, 8, 11, 8, 6, 4,
+      3, 4, 5, 7, 5, 4, 3
+    ]);
+    const zob = new Uint32Array(84);
+    let seed = 0x9e3779b9;
+    const rnd = function () {
+      seed ^= seed << 13;
+      seed ^= seed >>> 17;
+      seed ^= seed << 5;
+      if (seed === 0) seed = 0x1234567;
+      return seed >>> 0;
+    };
+    for (let i = 0; i < 84; i++) zob[i] = rnd();
+    const ttSize = 1 << 17;
+    C = {
+      windows: windows,
+      windowsPerCell: windowsPerCell,
+      posW: posW,
+      zob: zob,
+      turnHash: rnd(),
+      ttMask: ttSize - 1,
+      ttKeys: new Uint32Array(ttSize),
+      ttVals: new Int32Array(ttSize),
+      ttDepth: new Int16Array(ttSize),
+      ttFlags: new Int8Array(ttSize),
+      ttMoves: new Int8Array(ttSize)
+    };
+    try { move._c4cache = C; } catch (e) {}
+  }
+
+  const windows = C.windows;
+  const windowsPerCell = C.windowsPerCell;
+  const posW = C.posW;
+  const zob = C.zob;
+  const turnHash = C.turnHash;
+  const ttMask = C.ttMask;
+  const ttKeys = C.ttKeys;
+  const ttVals = C.ttVals;
+  const ttDepth = C.ttDepth;
+  const ttFlags = C.ttFlags;
+  const ttMoves = C.ttMoves;
+
+  const WVAL = [0, 1, 12, 144, 10000];
+  const ORDER = [3, 2, 4, 1, 5, 0, 6];
+
+  const flat = new Int8Array(42);
+  const heights = new Int8Array(7);
+  const winC1 = new Uint8Array(69);
+  const winC2 = new Uint8Array(69);
+  let stones = 0;
+  let score1 = 0;
+  let hash = 0;
+
+  for (let r = 0; r < 6; r++) {
+    const row = board ? board[r] : null;
+    for (let c = 0; c < 7; c++) {
+      let v = 0;
+      if (row) {
+        v = row[c] | 0;
+        if (v !== 1 && v !== 2) v = 0;
+      }
+      const idx = r * 7 + c;
+      flat[idx] = v;
+      if (v) {
+        stones++;
+        heights[c]++;
+        hash ^= zob[idx * 2 + (v - 1)];
+        score1 += v === 1 ? posW[idx] : -posW[idx];
+      }
+    }
+  }
+  if (me === 2) hash ^= turnHash;
+
+  for (let w = 0; w < 69; w++) {
+    const win = windows[w];
+    let c1 = 0, c2 = 0;
+    for (let i = 0; i < 4; i++) {
+      const v = flat[win[i]];
+      if (v === 1) c1++;
+      else if (v === 2) c2++;
+    }
+    winC1[w] = c1;
+    winC2[w] = c2;
+    if (c1 && !c2) score1 += WVAL[c1];
+    else if (c2 && !c1) score1 -= WVAL[c2];
+  }
+
+  const emptyCount = 42 - stones;
+  if (emptyCount <= 0) return 0;
+
+  let defaultMove = -1;
+  let validCount = 0;
+  for (let i = 0; i < 7; i++) {
+    const c = ORDER[i];
+    if (heights[c] < 6) {
+      validCount++;
+      if (defaultMove < 0) defaultMove = c;
+    }
+  }
+  if (validCount === 0) return 0;
+  if (validCount === 1) return defaultMove;
+  if (me !== 1 && me !== 2) return defaultMove;
+
+  function windowScore(c1, c2) {
+    if (c1 === 0) return c2 ? -WVAL[c2] : 0;
+    if (c2) return 0;
+    return WVAL[c1];
+  }
+
+  function isWinIdx(idx, p) {
+    const r = (idx / 7) | 0;
+    const c = idx - r * 7;
+    let cnt = 1;
+    for (let dc = -1; dc <= 1; dc += 2) {
+      let cc = c + dc;
+      while (cc >= 0 && cc < 7 && flat[r * 7 + cc] === p) {
+        if (++cnt >= 4) return true;
+        cc += dc;
+      }
+    }
+    cnt = 1;
+    for (let dr = -1; dr <= 1; dr += 2) {
+      let rr = r + dr;
+      while (rr >= 0 && rr < 6 && flat[rr * 7 + c] === p) {
+        if (++cnt >= 4) return true;
+        rr += dr;
+      }
+    }
+    cnt = 1;
+    for (let d = -1; d <= 1; d += 2) {
+      let rr = r + d;
+      let cc = c + d;
+      while (rr >= 0 && rr < 6 && cc >= 0 && cc < 7 && flat[rr * 7 + cc] === p) {
+        if (++cnt >= 4) return true;
+        rr += d;
+        cc += d;
+      }
+    }
+    cnt = 1;
+    for (let d = -1; d <= 1; d += 2) {
+      let rr = r + d;
+      let cc = c - d;
+      while (rr >= 0 && rr < 6 && cc >= 0 && cc < 7 && flat[rr * 7 + cc] === p) {
+        if (++cnt >= 4) return true;
+        rr += d;
+        cc -= d;
+      }
+    }
+    return false;
+  }
+
+  function doMove(col, p) {
+    const idx = (5 - heights[col]) * 7 + col;
+    flat[idx] = p;
+    heights[col]++;
+    const list = windowsPerCell[idx];
+    if (p === 1) {
+      score1 += posW[idx];
+      for (let i = 0; i < list.length; i++) {
+        const w = list[i];
+        const old = windowScore(winC1[w], winC2[w]);
+        winC1[w]++;
+        score1 += windowScore(winC1[w], winC2[w]) - old;
+      }
+    } else {
+      score1 -= posW[idx];
+      for (let i = 0; i < list.length; i++) {
+        const w = list[i];
+        const old = windowScore(winC1[w], winC2[w]);
+        winC2[w]++;
+        score1 += windowScore(winC1[w], winC2[w]) - old;
+      }
+    }
+    return idx;
+  }
+
+  function undoMove(col, p, idx) {
+    const list = windowsPerCell[idx];
+    if (p === 1) {
+      score1 -= posW[idx];
+      for (let i = 0; i < list.length; i++) {
+        const w = list[i];
+        const old = windowScore(winC1[w], winC2[w]);
+        winC1[w]--;
+        score1 += windowScore(winC1[w], winC2[w]) - old;
+      }
+    } else {
+      score1 += posW[idx];
+      for (let i = 0; i < list.length; i++) {
+        const w = list[i];
+        const old = windowScore(winC1[w], winC2[w]);
+        winC2[w]--;
+        score1 += windowScore(winC1[w], winC2[w]) - old;
+      }
+    }
+    flat[idx] = 0;
+    heights[col]--;
+  }
+
+  for (let i = 0; i < 7; i++) {
+    const c = ORDER[i];
+    if (heights[c] >= 6) continue;
+    const idx = (5 - heights[c]) * 7 + c;
+    flat[idx] = me;
+    const w = isWinIdx(idx, me);
+    flat[idx] = 0;
+    if (w) return c;
+  }
+
+  const orderPool = new Int8Array(43 * 7);
+  let nodes = 0;
+
+  function search(depth, alpha, beta, ply, hash, player) {
+    if (depth <= 0) return player === 1 ? score1 : -score1;
+    if (((++nodes) & 1023) === 0 && getNow() > deadline) throw TIMEOUT;
+
+    const ttIdx = hash & ttMask;
+    const hashU = hash >>> 0;
+    let ttBest = -1;
+    let existingDepth = 0;
+    if (ttKeys[ttIdx] === hashU) {
+      existingDepth = ttDepth[ttIdx];
+      if (existingDepth > 0) {
+        ttBest = ttMoves[ttIdx];
+        if (existingDepth >= depth) {
+          const tv = ttVals[ttIdx];
+          const tf = ttFlags[ttIdx];
+          if (tf === 0) return tv;
+          if (tf === 1 && tv >= beta) return tv;
+          if (tf === 2 && tv <= alpha) return tv;
+        }
+      }
+    }
+
+    let restrictCol = -1;
+    if (depth >= 2) {
+      let oppCount = 0;
+      let oppCol = -1;
+      for (let c = 0; c < 7; c++) {
+        if (heights[c] >= 6) continue;
+        const idx = (5 - heights[c]) * 7 + c;
+        const list = windowsPerCell[idx];
+        let playerWin = false;
+        let oppWin = false;
+        for (let i = 0; i < list.length; i++) {
+          const w = list[i];
+          const c1 = winC1[w];
+          const c2 = winC2[w];
+          if (player === 1) {
+            if (c1 === 3 && c2 === 0) playerWin = true;
+            else if (c2 === 3 && c1 === 0) oppWin = true;
+          } else {
+            if (c2 === 3 && c1 === 0) playerWin = true;
+            else if (c1 === 3 && c2 === 0) oppWin = true;
+          }
+          if (playerWin) break;
+        }
+        if (playerWin) return WIN - ply;
+        if (oppWin) {
+          oppCount++;
+          oppCol = c;
+        }
+      }
+      if (oppCount >= 2) return -WIN + ply + 1;
+      if (oppCount === 1) restrictCol = oppCol;
+    }
+
+    const ordBase = ply * 7;
+    let ordCount = 0;
+    if (restrictCol >= 0) {
+      orderPool[ordBase + ordCount++] = restrictCol;
+    } else {
+      if (ttBest >= 0 && ttBest < 7 && heights[ttBest] < 6) orderPool[ordBase + (ordCount++)] = ttBest;
+      for (let i = 0; i < 7; i++) {
+        const c = ORDER[i];
+        if (c === ttBest) continue;
+        if (heights[c] < 6) orderPool[ordBase + (ordCount++)] = c;
+      }
+    }
+    if (ordCount === 0) return 0;
+
+    const alphaOrig = alpha;
+    let bestVal = -INF;
+    let bestCol = -1;
+    const oppPlayer = 3 - player;
+
+    for (let oi = 0; oi < ordCount; oi++) {
+      const col = orderPool[ordBase + oi];
+      const idx = doMove(col, player);
+      let score;
+      if (isWinIdx(idx, player)) {
+        score = WIN - ply;
+      } else if (ply + 1 >= emptyCount) {
+        score = 0;
+      } else {
+        const childHash = hash ^ zob[idx * 2 + (player - 1)] ^ turnHash;
+        score = -search(depth - 1, -beta, -alpha, ply + 1, childHash, oppPlayer);
+      }
+      undoMove(col, player, idx);
+      if (score > bestVal) {
+        bestVal = score;
+        bestCol = col;
+      }
+      if (score > alpha) alpha = score;
+      if (alpha >= beta) break;
+    }
+
+    if (bestCol >= 0 && (ttKeys[ttIdx] !== hashU || depth >= existingDepth)) {
+      ttKeys[ttIdx] = hashU;
+      ttVals[ttIdx] = bestVal;
+      ttDepth[ttIdx] = depth;
+      ttFlags[ttIdx] = bestVal <= alphaOrig ? 2 : (bestVal >= beta ? 1 : 0);
+      ttMoves[ttIdx] = bestCol;
+    }
+    return bestVal;
+  }
+
+  let bestMove = defaultMove;
+  let bestScore = -INF;
+  let prevIterDur = 0;
+
+  for (let depth = 1; depth <= emptyCount; depth++) {
+    if (depth > 1 && getNow() >= deadline) break;
+    const iterStart = getNow();
+
+    let ordCount = 0;
+    orderPool[ordCount++] = bestMove;
+    for (let i = 0; i < 7; i++) {
+      const c = ORDER[i];
+      if (c !== bestMove && heights[c] < 6) orderPool[ordCount++] = c;
+    }
+
+    let alpha = -INF;
+    let iterBestMove = -1;
+    let iterBestScore = -INF;
+    let completed = true;
+
+    try {
+      for (let oi = 0; oi < ordCount; oi++) {
+        const col = orderPool[oi];
+        const idx = doMove(col, me);
+        let score;
+        if (isWinIdx(idx, me)) {
+          score = WIN;
+        } else if (emptyCount === 1) {
+          score = 0;
+        } else {
+          const childHash = hash ^ zob[idx * 2 + (me - 1)] ^ turnHash;
+          score = -search(depth - 1, -INF, -alpha, 1, childHash, opponent);
+        }
+        undoMove(col, me, idx);
+        if (score > iterBestScore) {
+          iterBestScore = score;
+          iterBestMove = col;
+        }
+        if (score > alpha) alpha = score;
+        if (alpha >= WIN - 1000) break;
+      }
+    } catch (e) {
+      if (e !== TIMEOUT) throw e;
+      completed = false;
+    }
+
+    if (!completed || iterBestMove < 0) break;
+    bestMove = iterBestMove;
+    bestScore = iterBestScore;
+
+    const nowAfter = getNow();
+    const iterDur = nowAfter - iterStart;
+    if (bestScore >= WIN - 1000 || bestScore <= -WIN + 1000) break;
+    if (depth >= emptyCount) break;
+    if (nowAfter >= deadline) break;
+
+    if (emptyCount > 22 && prevIterDur > 0 && depth >= 6) {
+      let growth = iterDur / prevIterDur;
+      if (growth < 1.7) growth = 1.7;
+      else if (growth > 6) growth = 6;
+      if (nowAfter + iterDur * growth > deadline) break;
+    }
+    prevIterDur = iterDur;
+  }
+
+  return bestMove;
+}
