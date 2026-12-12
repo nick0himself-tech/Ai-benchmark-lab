@@ -177,12 +177,12 @@
    "restrict": "",
    "notes": "Provider: openrouter: meta/muse-ember-1.1:free · Run by the relay workflow",
    "usage": {
-    "n": 362,
-    "tin": 117120,
-    "tout": 3316640,
+    "n": 425,
+    "tin": 122180,
+    "tout": 3989673,
     "cost": 0,
-    "sec": 12466,
-    "words": 143
+    "sec": 15725,
+    "words": 155
    },
    "evidence": [
     "partial run"
@@ -4255,7 +4255,7 @@
    ]
   }
  },
- "updated": "2026-12-11T19:00:05.979Z",
+ "updated": "2026-12-12T17:44:26.661Z",
  "judgeSpend": {
   "total": 2.985564,
   "calls": 264
