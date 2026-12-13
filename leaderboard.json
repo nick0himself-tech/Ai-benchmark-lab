@@ -177,12 +177,12 @@
    "restrict": "",
    "notes": "Provider: openrouter: meta/muse-ember-1.1:free · Run by the relay workflow",
    "usage": {
-    "n": 425,
-    "tin": 122180,
-    "tout": 3989673,
+    "n": 488,
+    "tin": 133487,
+    "tout": 4637083,
     "cost": 0,
-    "sec": 15725,
-    "words": 155
+    "sec": 19165,
+    "words": 165
    },
    "evidence": [
     "partial run"
@@ -4127,6 +4127,9 @@
    },
    "R19": {
     "score": 3
+   },
+   "G22": {
+    "score": 3
    }
   }
  },
@@ -4223,6 +4226,12 @@
     "ok": true,
     "metric": null,
     "detail": "Awaiting judge"
+   },
+   "X03": {
+    "ok": true,
+    "metric": 29.24,
+    "detail": "6,249 bytes = 29.24% of original",
+    "tie": null
    }
   }
  },
@@ -4255,7 +4264,7 @@
    ]
   }
  },
- "updated": "2026-12-12T17:44:26.661Z",
+ "updated": "2026-12-13T16:52:06.660Z",
  "judgeSpend": {
   "total": 2.985564,
   "calls": 264
