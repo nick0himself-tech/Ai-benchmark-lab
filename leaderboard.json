@@ -154,12 +154,12 @@
    "restrict": "",
    "notes": "Provider: openrouter: ~recursive/flint-latest:free · Run by the relay workflow · paused at the daily request limit; resumes on the next run",
    "usage": {
-    "n": 315,
-    "tin": 15692,
-    "tout": 640451,
+    "n": 366,
+    "tin": 19944,
+    "tout": 776590,
     "cost": 0,
-    "sec": 29657,
-    "words": 167
+    "sec": 36627,
+    "words": 172
    },
    "evidence": [
     "partial run"
@@ -3624,6 +3624,18 @@
    },
    "F21": {
     "score": 3
+   },
+   "F30": {
+    "score": 0
+   },
+   "F31": {
+    "score": 3
+   },
+   "F32": {
+    "score": 3
+   },
+   "F40": {
+    "score": 3
    }
   },
   "relay-meta-muse-ember-1-1-free-api-free-tier-std-2026-12-09": {
@@ -4282,7 +4294,7 @@
    ]
   }
  },
- "updated": "2026-12-17T13:41:20.815Z",
+ "updated": "2026-12-18T13:42:20.048Z",
  "judgeSpend": {
   "total": 2.985564,
   "calls": 264
