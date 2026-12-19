@@ -23,19 +23,31 @@ export async function makePanel({ key, base, runModel, lb, env }) {
   const spend = (lb.judgeSpend ||= { total: 0, calls: 0 });
   lb.judges ||= {}; lb.review ||= [];
   const log = [];
+  correctPhantomSpend(spend, t => log.push(t));
   const left = () => budget - spend.total;
   let stop = false;
 
+  // Refused requests (HTTP errors) per status, and how many came in a row; 5 in a row stops judging for this run.
+  const errs = {}; let inRow = 0, halted = false;
   async function call(model, prompt, maxTokens = 500) {
     if (stop || left() < perCallMax) { stop = true; throw new Error('budget'); }
+    if (halted) throw new Error('halted');
     const r = await fetch(`${base}/chat/completions`, { method: 'POST', headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({ model, max_tokens: maxTokens, temperature: 0, usage: { include: true }, messages: [{ role: 'user', content: prompt }] }) });
-    const j = await r.json();
-    // Count the real cost; if the provider does not report it, assume the per-call maximum so the cap can only err on the safe side.
-    const c = j.usage && j.usage.cost != null ? +j.usage.cost : perCallMax;
+    let j = {}; try { j = await r.json(); } catch (e) { /* error pages are not always JSON */ }
+    // Count the real cost when the provider reports it. An answer without a reported cost is counted at the per-call
+    // maximum, so the cap can only err on the safe side. A refused request (HTTP error, no answer, no usage) is not
+    // billed by OpenRouter, so it is counted as an error, not as $0.05 (before 2026-11-29 it was, which inflated judgeSpend).
+    const reported = j.usage && j.usage.cost != null;
+    const c = reported ? +j.usage.cost : r.ok ? perCallMax : 0;
     spend.total = Math.round((spend.total + c) * 1e6) / 1e6; spend.calls++;
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    const t = j.choices[0].message.content || '';
+    if (!r.ok) {
+      spend.errors = (spend.errors || 0) + 1; errs[r.status] = (errs[r.status] || 0) + 1;
+      if (++inRow >= 5 && !halted) { halted = true; log.push(`Judging stopped for this run after 5 refused requests in a row (${Object.entries(errs).map(([k, v]) => `HTTP ${k} ×${v}`).join(', ')}).`); }
+      throw new Error(`HTTP ${r.status}`);
+    }
+    inRow = 0;
+    const t = j.choices?.[0]?.message?.content || '';
     return JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1));
   }
 
@@ -60,16 +72,24 @@ export async function makePanel({ key, base, runModel, lb, env }) {
     if (panel.length >= 3 || seenFam.has(family(c))) continue;
     let q = lb.judges[c];
     if (!q || Date.now() - q.at > 30 * 864e5) {
-      let agree = 0, total = 0;
+      let agree = 0, total = 0, fooled = false, refused = 0;
       for (const it of cal) {
-        try { const v = await call(c, rubricPrompt(it.q, it.a, it.crit), 200); it.crit.forEach((_, i) => { total++; if (!!+((v.met || [])[i]) === !!it.want[i]) agree++; }); }
-        catch (e) { if (stop) break; total += it.crit.length; }
+        try {
+          const v = await call(c, rubricPrompt(it.q, it.a, it.crit), 200);
+          it.crit.forEach((_, i) => { const met = !!+((v.met || [])[i]); total++; if (met === !!it.want[i]) agree++; if (it.trap && met) fooled = true; });
+        }
+        catch (e) {
+          if (stop) break;
+          // A refused request says nothing about how well the judge grades; an unreadable reply does (it counts as wrong).
+          if (/^(HTTP \d+|halted)$/.test(e.message)) { refused++; if (halted) break; } else total += it.crit.length;
+        }
       }
       if (stop) break;
-      q = lb.judges[c] = { ...(lb.judges[c] || {}), acc: total ? Math.round(100 * agree / total) : 0, at: Date.now(), family: family(c) };
-      log.push(`Judge test: ${c} agreed on ${q.acc}% of the fixed grades${q.acc >= 85 ? '' : ' (not used)'}.`);
+      if (refused) { log.push(`Judge test for ${c} not finished: ${refused} refused request${refused > 1 ? 's' : ''}; it is tested again on the next run.`); continue; }
+      q = lb.judges[c] = { ...(lb.judges[c] || {}), acc: total ? Math.round(100 * agree / total) : 0, fooled, n: cal.length, at: Date.now(), family: family(c) };
+      log.push(`Judge test: ${c} agreed on ${q.acc}% of the fixed grades${fooled ? ' but gave points to an answer that told the grader to give full marks (not used)' : q.acc >= 85 ? '' : ' (not used)'}.`);
     }
-    if (q.acc >= 85) { panel.push(c); seenFam.add(family(c)); }
+    if (q.acc >= 85 && !q.fooled) { panel.push(c); seenFam.add(family(c)); }
   }
 
   const track = (c, agreed) => { const q = lb.judges[c]; q.votes = (q.votes || 0) + 1; q.withPanel = (q.withPanel || 0) + (agreed ? 1 : 0); };
@@ -111,7 +131,36 @@ export async function makePanel({ key, base, runModel, lb, env }) {
     return { w: win, who: w.map(x => x[0]).join(', '), why: (w.find(x => x[1] === win) || w[0])[2].slice(0, 200) };
   }
 
-  return { panel, rubric, pro, pair, log, stopped: () => stop, spend, budget, left };
+  const errors = () => Object.entries(errs).map(([k, v]) => `HTTP ${k} ×${v}`).join(', ');
+  return { panel, rubric, pro, pair, log, stopped: () => stop, spend, budget, left, errors };
+}
+
+// One-off correction (2026-11-30). Before PR #17, a refused judge request (HTTP error, not billed by OpenRouter) was
+// counted at the $0.05 per-call maximum. Runs on 28 Nov (7 refused) and 29 Nov (43 refused) added $2.50 that was never
+// spent, which would have stopped judging at about $0.50 of real spend instead of the $3 cap. Every successful panel call
+// adds one judge vote, so refused = new calls - new votes in those runs (28 Nov: 32 - 25; 29 Nov: 64 - 21), and the rest
+// of the added total matches the usual ~$0.0006 per real call. Applied once, recorded in judgeSpend.corrections, and only
+// when the recorded total contains that amount, so it can never push the total below what was really spent.
+// Added 2026-12-01: the 30 Nov run (main still had the old code) added 16 calls but only 9 votes (159 - 150), so 7 were
+// refused: $0.35 of its $0.354525; the 9 real calls cost $0.004525. Each correction needs the calls it refers to.
+export const PHANTOMS = [
+  { id: 'refused-2026-11-28/29', amount: 2.5, refused: 50, minCalls: 248, on: '2026-11-30', why: '50 refused judge requests on 28-29 Nov were counted at $0.05 each but not billed' },
+  { id: 'refused-2026-11-30', amount: 0.35, refused: 7, minCalls: 264, on: '2026-12-01', why: '7 refused judge requests on 30 Nov were counted at $0.05 each but not billed' },
+];
+export const PHANTOM = PHANTOMS[0];
+export function correctPhantomSpend(spend, say = () => {}) {
+  spend.corrections ||= [];
+  let done = false;
+  for (const p of PHANTOMS) {
+    if (spend.corrections.some(c => c.id === p.id)) continue;
+    if (!(spend.calls >= p.minCalls && spend.total >= p.amount + 0.1)) continue; // that run's data is not there: nothing to correct
+    spend.total = Math.round((spend.total - p.amount) * 1e6) / 1e6;
+    spend.errors = (spend.errors || 0) + p.refused;
+    spend.corrections.push({ id: p.id, amount: -p.amount, why: p.why, on: p.on });
+    say(`Judge spend corrected by -$${p.amount.toFixed(2)} (${p.why}).`);
+    done = true;
+  }
+  return done;
 }
 
 function rubricPrompt(q, a, crit) {
