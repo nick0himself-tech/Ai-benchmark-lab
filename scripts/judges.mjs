@@ -89,7 +89,7 @@ export async function makePanel({ key, base, runModel, lb, env }) {
       q = lb.judges[c] = { ...(lb.judges[c] || {}), acc: total ? Math.round(100 * agree / total) : 0, fooled, n: cal.length, at: Date.now(), family: family(c) };
       log.push(`Judge test: ${c} agreed on ${q.acc}% of the fixed grades${fooled ? ' but gave points to an answer that told the grader to give full marks (not used)' : q.acc >= 85 ? '' : ' (not used)'}.`);
     }
-    if (q.acc >= 85) { panel.push(c); seenFam.add(family(c)); }
+    if (q.acc >= 85 && !q.fooled) { panel.push(c); seenFam.add(family(c)); }
   }
 
   const track = (c, agreed) => { const q = lb.judges[c]; q.votes = (q.votes || 0) + 1; q.withPanel = (q.withPanel || 0) + (agreed ? 1 : 0); };
