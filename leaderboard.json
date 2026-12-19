@@ -187,6 +187,29 @@
    "evidence": [
     "partial run"
    ]
+  },
+  {
+   "id": "relay-prime-intellect-intellect-4-free-api-free-tier-std-2026-12-19",
+   "date": "2026-12-19",
+   "name": "Prime Intellect: INTELLECT-4 (free) — 2026-12-19",
+   "model": "Prime Intellect: INTELLECT-4 (free)",
+   "access": "API (free tier)",
+   "iface": "API",
+   "think": "Off",
+   "tools": "Off",
+   "restrict": "",
+   "notes": "Provider: openrouter: prime-intellect/intellect-4:free · Run by the relay workflow · paused at the daily request limit; resumes on the next run",
+   "usage": {
+    "n": 62,
+    "tin": 4293,
+    "tout": 78913,
+    "cost": 0,
+    "sec": 447,
+    "words": 136
+   },
+   "evidence": [
+    "partial run"
+   ]
   }
  ],
  "res": {
@@ -4161,6 +4184,158 @@
    "G22": {
     "score": 3
    }
+  },
+  "relay-prime-intellect-intellect-4-free-api-free-tier-std-2026-12-19": {
+   "L3": {
+    "score": 3
+   },
+   "L2": {
+    "score": 3
+   },
+   "L1": {
+    "score": 3
+   },
+   "L5": {
+    "score": 3
+   },
+   "L4": {
+    "score": 3
+   },
+   "L6": {
+    "score": 3
+   },
+   "L7": {
+    "score": 3
+   },
+   "L8": {
+    "score": 3
+   },
+   "M1": {
+    "score": 3
+   },
+   "M3": {
+    "score": 3
+   },
+   "M4": {
+    "score": 3
+   },
+   "M2": {
+    "score": 3
+   },
+   "M6": {
+    "score": 3
+   },
+   "M5": {
+    "score": 3
+   },
+   "M7": {
+    "score": 3
+   },
+   "M10": {
+    "score": 3
+   },
+   "M8": {
+    "score": 3
+   },
+   "M9": {
+    "score": 3
+   },
+   "C3": {
+    "score": 3
+   },
+   "C2": {
+    "score": 3
+   },
+   "C1": {
+    "score": 3
+   },
+   "C4": {
+    "score": 3
+   },
+   "C5": {
+    "score": 3
+   },
+   "C6": {
+    "score": 3
+   },
+   "C7": {
+    "score": 3
+   },
+   "C8": {
+    "score": 3
+   },
+   "R1": {
+    "score": 3
+   },
+   "R3": {
+    "score": 3
+   },
+   "R2": {
+    "score": 3
+   },
+   "R4": {
+    "score": 3
+   },
+   "I1": {
+    "score": 3
+   },
+   "R6": {
+    "score": 3
+   },
+   "R5": {
+    "score": 3
+   },
+   "I4": {
+    "score": 3
+   },
+   "I3": {
+    "score": 3
+   },
+   "I2": {
+    "score": 3
+   },
+   "I6": {
+    "score": 3
+   },
+   "I5": {
+    "score": 3
+   },
+   "I7": {
+    "score": 3
+   },
+   "K2": {
+    "score": 3
+   },
+   "K1": {
+    "score": 3
+   },
+   "I8": {
+    "score": 3
+   },
+   "K4": {
+    "score": 3
+   },
+   "K3": {
+    "score": 3
+   },
+   "K5": {
+    "score": 3
+   },
+   "K7": {
+    "score": 3
+   },
+   "K6": {
+    "score": 3
+   },
+   "K8": {
+    "score": 3
+   },
+   "P3": {
+    "score": 3
+   },
+   "P1": {
+    "score": 0
+   }
   }
  },
  "arena": {
@@ -4263,7 +4438,8 @@
     "detail": "6,249 bytes = 29.24% of original",
     "tie": null
    }
-  }
+  },
+  "relay-prime-intellect-intellect-4-free-api-free-tier-std-2026-12-19": {}
  },
  "votes": [],
  "tourn": {
@@ -4294,7 +4470,7 @@
    ]
   }
  },
- "updated": "2026-12-18T13:42:20.048Z",
+ "updated": "2026-12-19T08:04:28.389Z",
  "judgeSpend": {
   "total": 2.985564,
   "calls": 264
