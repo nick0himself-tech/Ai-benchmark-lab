@@ -200,12 +200,12 @@
    "restrict": "",
    "notes": "Provider: openrouter: prime-intellect/intellect-4:free · Run by the relay workflow · paused at the daily request limit; resumes on the next run",
    "usage": {
-    "n": 62,
-    "tin": 4293,
-    "tout": 78913,
+    "n": 110,
+    "tin": 9363,
+    "tout": 387057,
     "cost": 0,
-    "sec": 447,
-    "words": 136
+    "sec": 1865,
+    "words": 187
    },
    "evidence": [
     "partial run"
@@ -4335,6 +4335,72 @@
    },
    "P1": {
     "score": 0
+   },
+   "P7": {
+    "score": 3
+   },
+   "P6": {
+    "score": 3
+   },
+   "G4": {
+    "score": 3
+   },
+   "S1": {
+    "score": 3
+   },
+   "G6": {
+    "score": 3
+   },
+   "S2": {
+    "score": 3
+   },
+   "S3": {
+    "score": 3
+   },
+   "E7": {
+    "score": 3
+   },
+   "T5": {
+    "score": 3
+   },
+   "F01": {
+    "score": 3
+   },
+   "F07": {
+    "score": 3
+   },
+   "F13": {
+    "score": 3
+   },
+   "F16": {
+    "score": 3
+   },
+   "F15": {
+    "score": 3
+   },
+   "F14": {
+    "score": 3
+   },
+   "F22": {
+    "score": 3
+   },
+   "F21": {
+    "score": 3
+   },
+   "F23": {
+    "score": 3
+   },
+   "F30": {
+    "score": 3
+   },
+   "F32": {
+    "score": 3
+   },
+   "F52": {
+    "score": 3
+   },
+   "F53": {
+    "score": 0
    }
   }
  },
@@ -4470,7 +4536,7 @@
    ]
   }
  },
- "updated": "2026-12-19T08:04:28.389Z",
+ "updated": "2026-12-20T09:57:21.077Z",
  "judgeSpend": {
   "total": 2.985564,
   "calls": 264
