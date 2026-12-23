@@ -200,12 +200,12 @@
    "restrict": "",
    "notes": "Provider: openrouter: prime-intellect/intellect-4:free · Run by the relay workflow",
    "usage": {
-    "n": 191,
-    "tin": 17696,
-    "tout": 738108,
+    "n": 220,
+    "tin": 23060,
+    "tout": 832994,
     "cost": 0,
-    "sec": 3341,
-    "words": 215
+    "sec": 3837,
+    "words": 207
    },
    "evidence": [
     "partial run"
@@ -4476,6 +4476,78 @@
    },
    "R09": {
     "score": 3
+   },
+   "G45": {
+    "score": 3
+   },
+   "G50": {
+    "score": 3
+   },
+   "G44": {
+    "score": 3
+   },
+   "G61": {
+    "score": 3
+   },
+   "G51": {
+    "score": 3
+   },
+   "G60": {
+    "score": 3
+   },
+   "G64": {
+    "score": 3
+   },
+   "G62": {
+    "score": 3
+   },
+   "R01": {
+    "score": 3
+   },
+   "R02": {
+    "score": 3
+   },
+   "R04": {
+    "score": 3
+   },
+   "R03": {
+    "score": 3
+   },
+   "R05": {
+    "score": 3
+   },
+   "R06": {
+    "score": 3
+   },
+   "R10": {
+    "score": 3
+   },
+   "R08": {
+    "score": 3
+   },
+   "R11": {
+    "score": 3
+   },
+   "R13": {
+    "score": 3
+   },
+   "R12": {
+    "score": 3
+   },
+   "R14": {
+    "score": 3
+   },
+   "R15": {
+    "score": 3
+   },
+   "R16": {
+    "score": 3
+   },
+   "R18": {
+    "score": 3
+   },
+   "R19": {
+    "score": 3
    }
   }
  },
@@ -4580,7 +4652,14 @@
     "tie": null
    }
   },
-  "relay-prime-intellect-intellect-4-free-api-free-tier-std-2026-12-19": {}
+  "relay-prime-intellect-intellect-4-free-api-free-tier-std-2026-12-19": {
+   "X06": {
+    "ok": true,
+    "metric": 20,
+    "detail": "20/20 hidden tests passed in 4 ms. Failed: none",
+    "tie": 4.1000000005587935
+   }
+  }
  },
  "votes": [],
  "tourn": {
@@ -4611,7 +4690,7 @@
    ]
   }
  },
- "updated": "2026-12-22T16:47:10.372Z",
+ "updated": "2026-12-23T11:42:49.199Z",
  "judgeSpend": {
   "total": 2.985564,
   "calls": 264
