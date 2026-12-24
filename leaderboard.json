@@ -201,10 +201,10 @@
    "notes": "Provider: openrouter: prime-intellect/intellect-4:free · Run by the relay workflow",
    "usage": {
     "n": 220,
-    "tin": 23060,
-    "tout": 832994,
+    "tin": 23170,
+    "tout": 839925,
     "cost": 0,
-    "sec": 3837,
+    "sec": 3878,
     "words": 207
    },
    "evidence": [
@@ -4658,6 +4658,11 @@
     "metric": 20,
     "detail": "20/20 hidden tests passed in 4 ms. Failed: none",
     "tie": 4.1000000005587935
+   },
+   "X16": {
+    "ok": true,
+    "metric": null,
+    "detail": "Awaiting judge"
    }
   }
  },
@@ -4690,7 +4695,7 @@
    ]
   }
  },
- "updated": "2026-12-23T12:06:00.866Z",
+ "updated": "2026-12-24T11:32:23.177Z",
  "judgeSpend": {
   "total": 2.985564,
   "calls": 264
