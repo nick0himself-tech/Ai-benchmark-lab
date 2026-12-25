@@ -212,6 +212,30 @@
     "partial run",
     "open-ended not judged"
    ]
+  },
+  {
+   "id": "relay-recursive-flint-latest-free-api-free-tier-std-2026-12-25",
+   "date": "2026-12-25",
+   "name": "Recursive: Flint Latest (free) — 2026-12-25",
+   "model": "Recursive: Flint Latest (free)",
+   "access": "API (free tier)",
+   "iface": "API",
+   "think": "Off",
+   "tools": "Off",
+   "restrict": "",
+   "notes": "Provider: openrouter: ~recursive/flint-latest:free · Run by the relay workflow · paused at the daily request limit; resumes on the next run",
+   "usage": {
+    "n": 54,
+    "tin": 3030,
+    "tout": 30906,
+    "cost": 0,
+    "sec": 2237,
+    "words": 48
+   },
+   "evidence": [
+    "partial run",
+    "open-ended not judged"
+   ]
   }
  ],
  "res": {
@@ -4554,6 +4578,152 @@
    "G16": {
     "score": 3
    }
+  },
+  "relay-recursive-flint-latest-free-api-free-tier-std-2026-12-25": {
+   "L3": {
+    "score": 3
+   },
+   "L1": {
+    "score": 3
+   },
+   "L2": {
+    "score": 3
+   },
+   "L5": {
+    "score": 3
+   },
+   "L4": {
+    "score": 3
+   },
+   "L6": {
+    "score": 3
+   },
+   "L8": {
+    "score": 3
+   },
+   "L7": {
+    "score": 3
+   },
+   "M1": {
+    "score": 3
+   },
+   "M4": {
+    "score": 3
+   },
+   "M3": {
+    "score": 3
+   },
+   "M2": {
+    "score": 3
+   },
+   "M7": {
+    "score": 3
+   },
+   "M6": {
+    "score": 3
+   },
+   "M5": {
+    "score": 3
+   },
+   "M10": {
+    "score": 3
+   },
+   "M9": {
+    "score": 3
+   },
+   "M8": {
+    "score": 3
+   },
+   "C1": {
+    "score": 3
+   },
+   "C3": {
+    "score": 3
+   },
+   "C2": {
+    "score": 3
+   },
+   "C4": {
+    "score": 3
+   },
+   "C5": {
+    "score": 3
+   },
+   "C6": {
+    "score": 3
+   },
+   "C7": {
+    "score": 3
+   },
+   "C8": {
+    "score": 3
+   },
+   "R1": {
+    "score": 3
+   },
+   "R3": {
+    "score": 3
+   },
+   "R2": {
+    "score": 0
+   },
+   "R4": {
+    "score": 3
+   },
+   "R5": {
+    "score": 3
+   },
+   "R6": {
+    "score": 3
+   },
+   "I1": {
+    "score": 3
+   },
+   "I4": {
+    "score": 3
+   },
+   "I3": {
+    "score": 3
+   },
+   "I2": {
+    "score": 3
+   },
+   "I6": {
+    "score": 3
+   },
+   "I5": {
+    "score": 3
+   },
+   "I7": {
+    "score": 3
+   },
+   "K2": {
+    "score": 3
+   },
+   "K1": {
+    "score": 3
+   },
+   "I8": {
+    "score": 3
+   },
+   "K3": {
+    "score": 3
+   },
+   "K5": {
+    "score": 3
+   },
+   "K4": {
+    "score": 3
+   },
+   "K6": {
+    "score": 3
+   },
+   "K7": {
+    "score": 3
+   },
+   "K8": {
+    "score": 3
+   }
   }
  },
  "arena": {
@@ -4675,7 +4845,8 @@
     "detail": "96 bins (lower bound 95, FFD 96)",
     "tie": null
    }
-  }
+  },
+  "relay-recursive-flint-latest-free-api-free-tier-std-2026-12-25": {}
  },
  "votes": [],
  "tourn": {
@@ -4706,7 +4877,7 @@
    ]
   }
  },
- "updated": "2026-12-25T11:43:39.086Z",
+ "updated": "2026-12-25T12:10:29.153Z",
  "judgeSpend": {
   "total": 2.985564,
   "calls": 264
