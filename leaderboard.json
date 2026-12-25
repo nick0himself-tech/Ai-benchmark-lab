@@ -201,15 +201,16 @@
    "restrict": "",
    "notes": "Provider: openrouter: prime-intellect/intellect-4:free · Run by the relay workflow",
    "usage": {
-    "n": 220,
-    "tin": 23170,
-    "tout": 839925,
+    "n": 222,
+    "tin": 23912,
+    "tout": 872011,
     "cost": 0,
-    "sec": 3878,
-    "words": 207
+    "sec": 4052,
+    "words": 208
    },
    "evidence": [
-    "partial run"
+    "partial run",
+    "open-ended not judged"
    ]
   }
  ],
@@ -4549,6 +4550,9 @@
    },
    "R19": {
     "score": 3
+   },
+   "G16": {
+    "score": 3
    }
   }
  },
@@ -4664,6 +4668,12 @@
     "ok": true,
     "metric": null,
     "detail": "Awaiting judge"
+   },
+   "X02": {
+    "ok": true,
+    "metric": 96,
+    "detail": "96 bins (lower bound 95, FFD 96)",
+    "tie": null
    }
   }
  },
@@ -4696,7 +4706,7 @@
    ]
   }
  },
- "updated": "2026-12-24T12:50:41.187Z",
+ "updated": "2026-12-25T11:43:39.086Z",
  "judgeSpend": {
   "total": 2.985564,
   "calls": 264
