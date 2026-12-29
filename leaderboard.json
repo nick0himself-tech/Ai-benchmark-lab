@@ -199,14 +199,14 @@
    "think": "Off",
    "tools": "Off",
    "restrict": "",
-   "notes": "Provider: openrouter: prime-intellect/intellect-4:free · Run by the relay workflow · paused at the daily request limit; resumes on the next run",
+   "notes": "Provider: openrouter: prime-intellect/intellect-4:free · Run by the relay workflow",
    "usage": {
-    "n": 374,
-    "tin": 32991,
-    "tout": 1496010,
+    "n": 378,
+    "tin": 34227,
+    "tout": 1549469,
     "cost": 0,
-    "sec": 6977,
-    "words": 232
+    "sec": 7280,
+    "words": 233
    },
    "evidence": [
     "open-ended not judged",
@@ -4652,6 +4652,12 @@
    },
    "G14": {
     "score": 3
+   },
+   "G18": {
+    "score": 0
+   },
+   "G15": {
+    "score": 3
    }
   },
   "relay-recursive-flint-latest-free-api-free-tier-std-2026-12-25": {
@@ -4919,6 +4925,18 @@
     "metric": 96,
     "detail": "96 bins (lower bound 95, FFD 96)",
     "tie": null
+   },
+   "X01": {
+    "ok": true,
+    "metric": 9732.95,
+    "detail": "Tour length 9732.95 (17.0% better than nearest-neighbour)",
+    "tie": null
+   },
+   "X07": {
+    "ok": true,
+    "metric": 20,
+    "detail": "20/20 hidden tests passed in 6 ms. Failed: none",
+    "tie": 6
    }
   },
   "relay-recursive-flint-latest-free-api-free-tier-std-2026-12-25": {}
@@ -4952,7 +4970,7 @@
    ]
   }
  },
- "updated": "2026-12-28T10:43:26.122Z",
+ "updated": "2026-12-29T11:54:09.545Z",
  "judgeSpend": {
   "total": 2.985564,
   "calls": 264
