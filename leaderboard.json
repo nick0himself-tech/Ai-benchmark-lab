@@ -225,16 +225,16 @@
    "restrict": "",
    "notes": "Provider: openrouter: ~recursive/flint-latest:free · Run by the relay workflow · paused at the daily request limit; resumes on the next run",
    "usage": {
-    "n": 54,
-    "tin": 3030,
-    "tout": 30906,
+    "n": 99,
+    "tin": 4736,
+    "tout": 126907,
     "cost": 0,
-    "sec": 2237,
-    "words": 48
+    "sec": 5037,
+    "words": 100
    },
    "evidence": [
-    "partial run",
-    "open-ended not judged"
+    "open-ended not judged",
+    "partial run"
    ]
   }
  ],
@@ -4804,6 +4804,45 @@
    },
    "K8": {
     "score": 3
+   },
+   "P3": {
+    "score": 3
+   },
+   "P1": {
+    "score": 0
+   },
+   "P6": {
+    "score": 3
+   },
+   "P5": {
+    "score": 3
+   },
+   "P4": {
+    "score": 3
+   },
+   "P7": {
+    "score": 3
+   },
+   "G6": {
+    "score": 3
+   },
+   "G4": {
+    "score": 3
+   },
+   "S1": {
+    "score": 3
+   },
+   "S2": {
+    "score": 3
+   },
+   "S3": {
+    "score": 3
+   },
+   "S4": {
+    "score": 3
+   },
+   "S5": {
+    "score": 3
    }
   }
  },
@@ -4970,7 +5009,7 @@
    ]
   }
  },
- "updated": "2026-12-29T11:54:09.545Z",
+ "updated": "2026-12-29T12:24:08.783Z",
  "judgeSpend": {
   "total": 2.985564,
   "calls": 264
