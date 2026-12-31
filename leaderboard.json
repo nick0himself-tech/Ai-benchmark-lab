@@ -201,12 +201,12 @@
    "restrict": "",
    "notes": "Provider: openrouter: prime-intellect/intellect-4:free · Run by the relay workflow",
    "usage": {
-    "n": 395,
-    "tin": 35206,
-    "tout": 1592174,
+    "n": 398,
+    "tin": 35544,
+    "tout": 1609525,
     "cost": 0,
-    "sec": 7543,
-    "words": 232
+    "sec": 7650,
+    "words": 233
    },
    "evidence": [
     "open-ended not judged",
@@ -4670,6 +4670,9 @@
    },
    "G41": {
     "score": 3
+   },
+   "G42": {
+    "score": 2
    }
   },
   "relay-recursive-flint-latest-free-api-free-tier-std-2026-12-25": {
@@ -4996,6 +4999,16 @@
     "ok": true,
     "metric": null,
     "detail": "Awaiting judge"
+   },
+   "X17": {
+    "ok": true,
+    "metric": null,
+    "detail": "Awaiting judge"
+   },
+   "X18": {
+    "ok": true,
+    "metric": null,
+    "detail": "Awaiting judge"
    }
   },
   "relay-recursive-flint-latest-free-api-free-tier-std-2026-12-25": {}
@@ -5029,7 +5042,7 @@
    ]
   }
  },
- "updated": "2026-12-30T11:59:11.697Z",
+ "updated": "2026-12-31T11:18:53.773Z",
  "judgeSpend": {
   "total": 2.985564,
   "calls": 264
