@@ -199,14 +199,14 @@
    "think": "Off",
    "tools": "Off",
    "restrict": "",
-   "notes": "Provider: openrouter: prime-intellect/intellect-4:free · Run by the relay workflow",
+   "notes": "Provider: openrouter: prime-intellect/intellect-4:free · Run by the relay workflow · paused at the daily request limit; resumes on the next run",
    "usage": {
-    "n": 398,
-    "tin": 35544,
-    "tout": 1609525,
+    "n": 450,
+    "tin": 38278,
+    "tout": 1998946,
     "cost": 0,
-    "sec": 7650,
-    "words": 233
+    "sec": 9131,
+    "words": 239
    },
    "evidence": [
     "open-ended not judged",
@@ -5078,7 +5078,7 @@
    ]
   }
  },
- "updated": "2026-12-31T11:55:38.984Z",
+ "updated": "2027-01-01T10:17:25.949Z",
  "judgeSpend": {
   "total": 2.985564,
   "calls": 264
