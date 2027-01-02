@@ -201,12 +201,12 @@
    "restrict": "",
    "notes": "Provider: openrouter: prime-intellect/intellect-4:free · Run by the relay workflow · paused at the daily request limit; resumes on the next run",
    "usage": {
-    "n": 450,
-    "tin": 38278,
-    "tout": 1998946,
+    "n": 501,
+    "tin": 40952,
+    "tout": 2135477,
     "cost": 0,
-    "sec": 9131,
-    "words": 239
+    "sec": 9857,
+    "words": 243
    },
    "evidence": [
     "open-ended not judged",
@@ -4673,6 +4673,9 @@
    },
    "G42": {
     "score": 2
+   },
+   "G12": {
+    "score": 3
    }
   },
   "relay-recursive-flint-latest-free-api-free-tier-std-2026-12-25": {
@@ -5078,7 +5081,7 @@
    ]
   }
  },
- "updated": "2027-01-01T10:17:25.949Z",
+ "updated": "2027-01-02T09:39:12.698Z",
  "judgeSpend": {
   "total": 2.985564,
   "calls": 264
